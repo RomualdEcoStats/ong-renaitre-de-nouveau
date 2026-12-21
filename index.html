@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,15 +18,59 @@
       content="Accompagner vers l'autonomie les orphelins, les veuves et les jeunes en difficulté. Une prise en charge holistique pour offrir un soutien complet à leurs besoins uniques."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:image" content="https://renaitredenouveau.org/logo.png" />
     <!-- Favicon: place your favicon image in the public/ folder as favicon.png or favicon.ico -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Identité de l'association, lisible sans JavaScript -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "ONG Renaître de Nouveau",
+        "alternateName": "Renaître de Nouveau",
+        "url": "https://renaitredenouveau.org/",
+        "logo": "https://renaitredenouveau.org/logo.png",
+        "description": "Association de solidarité qui accompagne vers l'autonomie les orphelins, les veuves et les jeunes en difficulté.",
+        "foundingDate": "2019",
+        "email": "contact@renaitredenouveau.org",
+        "telephone": "+33755181950",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "24 rue de la Niederbourg",
+          "postalCode": "67400",
+          "addressLocality": "Illkirch-Graffenstaden",
+          "addressCountry": "FR"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "SIREN",
+          "value": "904813987"
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100072441042941",
+          "https://www.instagram.com/renaitredenouveau_/",
+          "https://www.helloasso.com/associations/ong-renaitre-de-nouveau"
+        ]
+      }
+    </script>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Affiché pendant le chargement, puis remplacé par l'application -->
+      <div style="max-width: 640px; margin: 0 auto; padding: 96px 24px; font-family: system-ui, sans-serif; line-height: 1.6; color: #1f2937; text-align: center">
+        <h1 style="font-size: 28px; margin: 0 0 12px">ONG Renaître de Nouveau</h1>
+        <p>Association de solidarité qui accompagne vers l'autonomie les orphelins, les veuves et les jeunes en difficulté.</p>
+        <p>
+          Siège social : 24 rue de la Niederbourg, 67400 Illkirch-Graffenstaden, France<br />
+          SIREN : 904 813 987<br />
+          contact@renaitredenouveau.org · +33 7 55 18 19 50
+        </p>
+        <p><a href="/mentions-legales">Mentions légales</a> · <a href="/google-verification/">Vérification du domaine</a> · <a href="/contact">Contact</a></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

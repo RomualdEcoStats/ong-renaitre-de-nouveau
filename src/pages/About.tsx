@@ -83,7 +83,7 @@ const About = () => {
           )}>
             <span className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6">
               <Shield className="w-4 h-4" />
-              Depuis 2018
+              Association créée en 2019
             </span>
             <h1 className="text-white mb-6">
               Qui sommes-nous ?
