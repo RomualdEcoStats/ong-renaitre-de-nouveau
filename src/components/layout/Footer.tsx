@@ -226,7 +226,10 @@ const Footer = () => {
               </Link>
             </div>
           </div>
-          <p className="text-center text-xs text-white/30 mt-4">
+          <p className="text-center text-sm text-white/80 mt-4">
+            ONG Renaître de Nouveau · SIRET (Charity ID) : 904 813 987 00024
+          </p>
+          <p className="text-center text-xs text-white/30 mt-2">
             Association régie par les articles 21 à 79 III du Code civil local
             maintenu en vigueur dans les départements du Haut-Rhin, du Bas-Rhin
             et de la Moselle.

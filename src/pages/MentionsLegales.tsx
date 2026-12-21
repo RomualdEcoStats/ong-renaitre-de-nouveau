@@ -17,7 +17,7 @@ const MentionsLegales = () => {
       <section className="pt-32 pb-16 bg-gradient-to-br from-cobalt via-cobalt to-cobalt-dark text-white">
         <div className="container-custom">
           <h1 className="text-white mb-4">Mentions légales</h1>
-          <p className="text-white/80">Dernière mise à jour : août 2026</p>
+          <p className="text-white/80">Dernière mise à jour : décembre 2026</p>
         </div>
       </section>
 
@@ -33,7 +33,7 @@ const MentionsLegales = () => {
           <ul>
             <li>Siège social : {franceZone?.address}</li>
             <li>SIREN : 904 813 987</li>
-            <li>Numéro de TVA intracommunautaire : FR84 904813987</li>
+            <li>SIRET (Charity ID) : 904 813 987 00024</li>
             <li>Téléphone : +33 7 55 18 19 50</li>
             <li>Email : contact@renaitredenouveau.org</li>
           </ul>
