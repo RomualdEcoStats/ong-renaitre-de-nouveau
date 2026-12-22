@@ -142,6 +142,8 @@ const initDb = async () => {
     console.log(`🔑 Admin par défaut créé : ${email} / ${pass}`);
   }
 
+  await require("./bilan-init").initBilan(pool);
+
   console.log("🚀 Base de données initialisée.");
 };
 

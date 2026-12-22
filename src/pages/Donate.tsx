@@ -9,10 +9,13 @@ import {
   ArrowRight,
   CheckCircle,
   Shield,
-  FileText,
   Eye,
+  FileText,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const HELLOASSO_DON =
+  "https://www.helloasso.com/associations/ong-renaitre-de-nouveau/formulaires/1";
 
 const Donate = () => {
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
@@ -38,10 +41,9 @@ const Donate = () => {
   ];
 
   const benefits = [
-    "66% de votre don déductible des impôts",
-    "Reçu fiscal envoyé automatiquement",
+    "Paiement sécurisé par HelloAsso",
     "Suivi transparent de l'utilisation des fonds",
-    "Rapports d'activité réguliers",
+    "Bilan public de nos actions et de nos comptes",
   ];
 
   return (
@@ -58,7 +60,7 @@ const Donate = () => {
         <div className="container-custom relative z-10">
           <div
             className={cn(
-              "max-w-3xl mx-auto text-center transition-all duration-700",
+              "max-w-3xl mx-auto text-center transition-all duration-500",
               heroVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10",
@@ -69,7 +71,7 @@ const Donate = () => {
               Soutenez notre action
             </span>
             <h1 className="text-white mb-6">Faire un Don</h1>
-            <p className="text-xl text-white/80 leading-relaxed mb-10">
+            <p className="text-xl text-white/90 leading-relaxed mb-10">
               Chaque don compte et permet de transformer des vies. Ensemble,
               offrons un avenir meilleur aux orphelins, veuves et jeunes en
               difficulté.
@@ -78,20 +80,24 @@ const Donate = () => {
             {/* Quick Donation Buttons */}
             <div className="flex flex-wrap gap-3 justify-center mb-8">
               {donationAmounts.map((amount) => (
-                <button
+                <a
                   key={amount}
+                  href={HELLOASSO_DON}
                   className="px-6 py-3 bg-white/10 hover:bg-white hover:text-cobalt rounded-full font-bold transition-all duration-300 border border-white/30"
                 >
                   {amount}€
-                </button>
+                </a>
               ))}
-              <button className="px-6 py-3 bg-white text-cobalt rounded-full font-bold transition-all duration-300 hover:shadow-xl">
+              <a
+                href={HELLOASSO_DON}
+                className="px-6 py-3 bg-white text-cobalt rounded-full font-bold transition-all duration-300 hover:shadow-xl"
+              >
                 Autre montant
-              </button>
+              </a>
             </div>
 
-            <p className="text-white/60 text-sm">
-              Paiement 100% sécurisé • Don déductible à 66%
+            <p className="text-white/90 text-sm">
+              Paiement 100% sécurisé par HelloAsso
             </p>
           </div>
         </div>
@@ -102,7 +108,7 @@ const Donate = () => {
         <div className="container-custom">
           <div
             className={cn(
-              "text-center max-w-3xl mx-auto mb-16 transition-all duration-700",
+              "text-center max-w-3xl mx-auto mb-16 transition-all duration-500",
               impactVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10",
@@ -198,13 +204,13 @@ const Donate = () => {
               <div className="flex items-center gap-3 mb-6">
                 <Shield className="w-8 h-8" />
                 <h3 className="text-2xl font-bold text-primary-foreground">
-                  Vos avantages
+                  Nos engagements
                 </h3>
               </div>
-              <p className="text-white/80 mb-8">
-                En soutenant Renaître de Nouveau, vous bénéficiez de nombreux
-                avantages fiscaux et d'une transparence totale sur l'utilisation
-                de vos dons.
+              <p className="text-white/90 mb-8">
+                Votre don soutient nos actions auprès des orphelins, des veuves
+                et des jeunes en difficulté. Nous vous devons une transparence
+                totale sur son utilisation.
               </p>
               <ul className="space-y-4 mb-8">
                 {benefits.map((benefit, index) => (
@@ -214,7 +220,14 @@ const Donate = () => {
                   </li>
                 ))}
               </ul>
-              <Link to="https://www.helloasso.com/associations/ong-renaitre-de-nouveau/formulaires/1">
+              <Link
+                to="/bilan"
+                className="flex items-center gap-3 mb-6 font-medium underline underline-offset-4 hover:text-white/90 transition-colors"
+              >
+                <FileText className="w-5 h-5 flex-shrink-0" />
+                Voir nos actions et nos comptes
+              </Link>
+              <Link to={HELLOASSO_DON}>
                 <Button
                   size="lg"
                   className="bg-white text-cobalt hover:bg-white/90 rounded-full w-full"
@@ -231,15 +244,15 @@ const Donate = () => {
       {/* Trust Section */}
       <section className="py-16 bg-storm text-white">
         <div className="container-custom text-center">
-          <p className="text-white/60 text-sm mb-4">
-            Association reconnue d'intérêt général
+          <p className="text-white/90 text-sm mb-4">
+            Association de droit local (Alsace-Moselle) · SIREN 904 813 987
           </p>
-          <div className="flex flex-wrap justify-center gap-8 text-white/40 text-sm">
+          <div className="flex flex-wrap justify-center gap-8 text-white/75 text-sm">
             <span className="inline-flex items-center gap-2">
               <Shield className="w-4 h-4" /> Paiements 100% sécurisés
             </span>
             <span className="inline-flex items-center gap-2">
-              <FileText className="w-4 h-4" /> Reçu fiscal automatique
+              <CreditCard className="w-4 h-4" /> Dons collectés par HelloAsso
             </span>
             <span className="inline-flex items-center gap-2">
               <Eye className="w-4 h-4" /> Transparence totale

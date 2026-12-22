@@ -20,7 +20,7 @@ const CTASection = () => {
       <div className="container-custom relative z-10">
         <div
           className={cn(
-            "max-w-4xl mx-auto text-center transition-all duration-700",
+            "max-w-4xl mx-auto text-center transition-all duration-500",
             isVisible
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-10",
@@ -34,7 +34,7 @@ const CTASection = () => {
             </p>
           </blockquote>
 
-          <p className="text-white/80 text-lg mb-10 max-w-2xl mx-auto">
+          <p className="text-white/90 text-lg mb-10 max-w-2xl mx-auto">
             Ensemble, nous pouvons construire un avenir où chacun peut vivre
             dans la dignité et l'équité. Rejoignez notre mission aujourd'hui.
           </p>
@@ -64,10 +64,10 @@ const CTASection = () => {
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-12 flex flex-wrap justify-center gap-8 text-white/60 text-sm">
+          <div className="mt-12 flex flex-wrap justify-center gap-8 text-white/90 text-sm">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-400 rounded-full" />
-              Association reconnue
+              Association de droit local
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-400 rounded-full" />
@@ -75,7 +75,7 @@ const CTASection = () => {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-400 rounded-full" />
-              Dons déductibles
+              Dons sécurisés par HelloAsso
             </div>
           </div>
         </div>

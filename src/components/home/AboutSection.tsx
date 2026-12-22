@@ -38,7 +38,7 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Text Content */}
           <div className={cn(
-            "transition-all duration-700",
+            "transition-all duration-500",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
           )}>
             <span className="badge-primary mb-4">À propos de nous</span>
@@ -62,7 +62,7 @@ const AboutSection = () => {
                 <div className="w-12 h-12 bg-cobalt/10 rounded-xl flex items-center justify-center mb-4">
                   <Target className="w-6 h-6 text-cobalt" />
                 </div>
-                <h4 className="font-bold text-lg mb-2">Notre Mission</h4>
+                <h3 className="font-bold text-lg mb-2">Notre Mission</h3>
                 <p className="text-muted-foreground text-sm">
                   Accompagner de manière optimale vers l'autonomie en tenant compte de leur situation spécifique.
                 </p>
@@ -71,7 +71,7 @@ const AboutSection = () => {
                 <div className="w-12 h-12 bg-cobalt/10 rounded-xl flex items-center justify-center mb-4">
                   <Eye className="w-6 h-6 text-cobalt" />
                 </div>
-                <h4 className="font-bold text-lg mb-2">Notre Vision</h4>
+                <h3 className="font-bold text-lg mb-2">Notre Vision</h3>
                 <p className="text-muted-foreground text-sm">
                   Voir l'espoir renaître sur le visage de ceux qui pensent que tout est fini.
                 </p>
@@ -81,7 +81,7 @@ const AboutSection = () => {
 
           {/* Values Grid */}
           <div className={cn(
-            "transition-all duration-700 delay-200",
+            "transition-all duration-500 delay-200",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
           )}>
             <div className="grid grid-cols-2 gap-4">
@@ -94,7 +94,7 @@ const AboutSection = () => {
                   <div className="w-14 h-14 bg-gradient-to-br from-cobalt to-cobalt-light rounded-xl flex items-center justify-center mb-4 shadow-cobalt">
                     <value.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h4 className="font-bold text-lg mb-2">{value.title}</h4>
+                  <h3 className="font-bold text-lg mb-2">{value.title}</h3>
                   <p className="text-muted-foreground text-sm">{value.description}</p>
                 </div>
               ))}

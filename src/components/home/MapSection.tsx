@@ -3,16 +3,17 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { zonesApi, Zone } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 const MapSection = () => {
   const [sectionRef, isVisible] = useScrollAnimation<HTMLElement>();
-  const [zones, setZones] = useState<Zone[]>([]);
+  const [zones, setZones] = useState<Zone[]>(preloaded().zones ?? []);
 
   useEffect(() => {
     zonesApi
       .list()
       .then(setZones)
-      .catch(() => setZones([]));
+      .catch(() => {});
   }, []);
 
   if (zones.length === 0) return null;
@@ -28,7 +29,7 @@ const MapSection = () => {
       <div className="container-custom">
         {/* Section Header */}
         <div className={cn(
-          "text-center max-w-3xl mx-auto mb-16 transition-all duration-700",
+          "text-center max-w-3xl mx-auto mb-16 transition-all duration-500",
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         )}>
           <span className="badge-primary mb-4">
@@ -51,7 +52,7 @@ const MapSection = () => {
             <div
               key={zone.id}
               className={cn(
-                "bg-white rounded-2xl overflow-hidden shadow-soft transition-all duration-700",
+                "bg-white rounded-2xl overflow-hidden shadow-soft transition-all duration-500",
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               )}
               style={{ transitionDelay: `${index * 200}ms` }}

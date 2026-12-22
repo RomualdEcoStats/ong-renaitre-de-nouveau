@@ -60,7 +60,7 @@ const Footer = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Agir avec nous
             </h2>
-            <p className="text-white/80 max-w-2xl mx-auto">
+            <p className="text-white/90 max-w-2xl mx-auto">
               Plusieurs façons de soutenir notre mission et de faire une
               différence
             </p>
@@ -74,7 +74,7 @@ const Footer = () => {
                 <h3 className="font-bold text-lg text-white mb-2 group-hover:translate-x-1 transition-transform">
                   {option.name}
                 </h3>
-                <p className="text-white/70 text-sm mb-4">
+                <p className="text-white text-sm mb-4">
                   {option.description}
                 </p>
                 <Link
@@ -96,25 +96,32 @@ const Footer = () => {
             {/* About Column */}
             <div className="lg:col-span-1">
               <img src={logo} alt="Logo Renaître de Nouveau" className="h-20" />
-              <p className="text-white/70 mb-6 leading-relaxed">
+              <p className="text-white/90 mb-6 leading-relaxed">
                 Voir l'espoir renaître sur le visage de ceux et celles qui
                 pensent que tout est fini pour eux.
               </p>
               <div className="flex gap-4">
                 <a
                   href="https://www.facebook.com/profile.php?id=100072441042941"
+                  aria-label="Facebook de l'ONG Renaître de Nouveau"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-cobalt transition-colors"
                 >
                   <Facebook className="w-5 h-5" />
                 </a>
                 <a
                   href="https://www.instagram.com/renaitredenouveau_/"
+                  aria-label="Instagram de l'ONG Renaître de Nouveau"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-cobalt transition-colors"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a
                   href="https://www.youtube.com/watch?v=Ld3j1YLSOVc"
+                  aria-label="Vidéo YouTube de l'ONG Renaître de Nouveau"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-cobalt transition-colors"
@@ -132,7 +139,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="text-white/70 hover:text-cobalt-light transition-colors"
+                      className="text-white/90 hover:text-cobalt-light transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -149,7 +156,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       to={link.path}
-                      className="text-white/70 hover:text-cobalt-light transition-colors"
+                      className="text-white/90 hover:text-cobalt-light transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -164,7 +171,7 @@ const Footer = () => {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-cobalt-light flex-shrink-0 mt-0.5" />
-                  <span className="text-white/70">
+                  <span className="text-white/90">
                     24 rue de la Niederbourg
                     <br />
                     67400 Illkirch-Graffenstaden, France
@@ -174,7 +181,7 @@ const Footer = () => {
                   <Phone className="w-5 h-5 text-cobalt-light flex-shrink-0" />
                   <a
                     href="tel:+33755181950"
-                    className="text-white/70 hover:text-cobalt-light transition-colors"
+                    className="text-white/90 hover:text-cobalt-light transition-colors"
                   >
                     +33 7 55 18 19 50
                   </a>
@@ -183,7 +190,7 @@ const Footer = () => {
                   <Mail className="w-5 h-5 text-cobalt-light flex-shrink-0" />
                   <a
                     href="mailto:contact@renaitredenouveau.org"
-                    className="text-white/70 hover:text-cobalt-light transition-colors"
+                    className="text-white/90 hover:text-cobalt-light transition-colors"
                   >
                     contact@renaitredenouveau.org
                   </a>
@@ -205,13 +212,16 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-white/10 py-6">
         <div className="container-custom">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/75">
             <p>
               © {currentYear} Renaître de Nouveau. Créé avec{" "}
               <Heart className="w-4 h-4 inline text-cobalt-light" /> par
               Christopher Marie-Angélique
             </p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
+              <Link to="/bilan" className="hover:text-white transition-colors">
+                Nos actions et nos comptes
+              </Link>
               <Link
                 to="/mentions-legales"
                 className="hover:text-white transition-colors"
@@ -226,10 +236,10 @@ const Footer = () => {
               </Link>
             </div>
           </div>
-          <p className="text-center text-sm text-white/80 mt-4">
+          <p className="text-center text-sm text-white/90 mt-4">
             ONG Renaître de Nouveau · SIRET (Charity ID) : 904 813 987 00024
           </p>
-          <p className="text-center text-xs text-white/30 mt-2">
+          <p className="text-center text-xs text-white/70 mt-2">
             Association régie par les articles 21 à 79 III du Code civil local
             maintenu en vigueur dans les départements du Haut-Rhin, du Bas-Rhin
             et de la Moselle.

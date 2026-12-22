@@ -4,6 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Button } from "@/components/ui/button";
 import { zonesApi, Zone } from "@/lib/api";
+import { preloaded } from "@/lib/preload";
 import {
   Heart,
   ArrowRight,
@@ -18,10 +19,10 @@ import volunteersImg from "@/assets/volunteers.jpg";
 const Volunteer = () => {
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
   const [whyRef, whyVisible] = useScrollAnimation<HTMLElement>();
-  const [zones, setZones] = useState<Zone[]>([]);
+  const [zones, setZones] = useState<Zone[]>(preloaded().zones ?? []);
 
   useEffect(() => {
-    zonesApi.list().then(setZones).catch(() => setZones([]));
+    zonesApi.list().then(setZones).catch(() => {});
   }, []);
 
   const reasons = [
@@ -79,7 +80,7 @@ const Volunteer = () => {
         <div className="container-custom relative z-10 py-32">
           <div
             className={cn(
-              "max-w-2xl transition-all duration-700",
+              "max-w-2xl transition-all duration-500",
               heroVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10",
@@ -90,7 +91,7 @@ const Volunteer = () => {
               Rejoignez-nous
             </span>
             <h1 className="text-white mb-6">Devenez Bénévole</h1>
-            <p className="text-xl text-white/80 leading-relaxed mb-8">
+            <p className="text-xl text-white/90 leading-relaxed mb-8">
               Le volontariat est fait pour tous les bénévoles avec ou sans
               expérience. Mettez vos compétences au service d'une cause noble et
               vivez une expérience unique.
@@ -117,7 +118,7 @@ const Volunteer = () => {
         <div className="container-custom">
           <div
             className={cn(
-              "text-center max-w-3xl mx-auto mb-16 transition-all duration-700",
+              "text-center max-w-3xl mx-auto mb-16 transition-all duration-500",
               whyVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10",
@@ -197,7 +198,7 @@ const Volunteer = () => {
               <h3 className="text-2xl font-bold mb-6 text-primary-foreground  ">
                 Prêt à vous engager ?
               </h3>
-              <p className="text-white/80 mb-8">
+              <p className="text-white/90 mb-8">
                 Contactez-nous pour discuter de votre projet de volontariat.
                 Nous trouverons ensemble la mission qui correspond le mieux à
                 vos compétences et à vos envies.

@@ -4,6 +4,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Newspaper, Calendar, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { newsApi, imgUrl } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 type NewsItem = {
   id: number;
@@ -17,15 +18,15 @@ type NewsItem = {
 const News = () => {
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
   const [contentRef, contentVisible] = useScrollAnimation<HTMLElement>();
-  const [items, setItems] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<NewsItem[]>(preloaded().news ?? []);
+  const [loading, setLoading] = useState(!preloaded().news);
   const [selectedItem, setSelectedItem] = useState<NewsItem | null>(null);
 
   useEffect(() => {
     newsApi
       .list()
       .then(setItems)
-      .catch(() => setItems([]))
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
@@ -63,7 +64,7 @@ const News = () => {
         <div className="container-custom relative z-10">
           <div
             className={cn(
-              'max-w-3xl transition-all duration-700',
+              'max-w-3xl transition-all duration-500',
               heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             )}
           >
@@ -72,7 +73,7 @@ const News = () => {
               Actualités
             </span>
             <h1 className="text-white mb-6">Nos dernières nouvelles</h1>
-            <p className="text-xl text-white/80 leading-relaxed">
+            <p className="text-xl text-white/90 leading-relaxed">
               Suivez l'actualité de l'association : avancées de nos projets, événements,
               et moments forts vécus aux côtés des personnes que nous accompagnons.
             </p>
@@ -83,6 +84,7 @@ const News = () => {
       {/* Liste des actualités */}
       <section ref={contentRef} className="section-padding bg-warm-white">
         <div className="container-custom">
+          <h2 className="sr-only">Toutes nos actualités</h2>
           {loading ? (
             <p className="text-center text-muted-foreground">Chargement...</p>
           ) : items.length === 0 ? (
@@ -92,7 +94,7 @@ const News = () => {
           ) : (
             <div
               className={cn(
-                'grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700',
+                'grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500',
                 contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               )}
             >

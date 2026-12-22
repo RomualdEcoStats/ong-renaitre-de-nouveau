@@ -6,7 +6,7 @@ const Confidentialite = () => {
       <section className="pt-32 pb-16 bg-gradient-to-br from-cobalt via-cobalt to-cobalt-dark text-white">
         <div className="container-custom">
           <h1 className="text-white mb-4">Politique de confidentialité</h1>
-          <p className="text-white/80">Dernière mise à jour : août 2026</p>
+          <p className="text-white/90">Dernière mise à jour : août 2026</p>
         </div>
       </section>
 

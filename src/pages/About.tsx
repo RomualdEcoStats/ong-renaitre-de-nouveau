@@ -5,16 +5,17 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Target, Eye, Heart, Users, Shield, BookOpen, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { zonesApi, Zone } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 const About = () => {
   const location = useLocation();
-  const [zones, setZones] = useState<Zone[]>([]);
+  const [zones, setZones] = useState<Zone[]>(preloaded().zones ?? []);
 
   useEffect(() => {
     zonesApi
       .list()
       .then(setZones)
-      .catch(() => setZones([]));
+      .catch(() => {});
   }, []);
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
   const [missionRef, missionVisible] = useScrollAnimation<HTMLElement>();
@@ -78,7 +79,7 @@ const About = () => {
         </div>
         <div className="container-custom relative z-10">
           <div className={cn(
-            "max-w-3xl transition-all duration-700",
+            "max-w-3xl transition-all duration-500",
             heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           )}>
             <span className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm font-medium mb-6">
@@ -88,7 +89,7 @@ const About = () => {
             <h1 className="text-white mb-6">
               Qui sommes-nous ?
             </h1>
-            <p className="text-xl text-white/80 leading-relaxed">
+            <p className="text-xl text-white/90 leading-relaxed">
               Donner la chance aux personnes démunies de Renaître de Nouveau sur tous les plans. 
               Nous sommes une association de solidarité qui œuvrons en faveur des personnes 
               démunies à savoir les orphelins, les jeunes en difficultés et les veuves.
@@ -107,7 +108,7 @@ const About = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Mission & Vision */}
             <div className={cn(
-              "transition-all duration-700",
+              "transition-all duration-500",
               missionVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
             )}>
               <span className="badge-primary mb-4">Notre raison d'être</span>
@@ -152,7 +153,7 @@ const About = () => {
 
             {/* Values Grid */}
             <div className={cn(
-              "transition-all duration-700 delay-200",
+              "transition-all duration-500 delay-200",
               missionVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             )}>
               <h3 className="text-2xl font-bold mb-6">Nos Valeurs</h3>
@@ -183,23 +184,23 @@ const About = () => {
       >
         <div className="container-custom">
           <div className={cn(
-            "max-w-4xl mx-auto transition-all duration-700",
+            "max-w-4xl mx-auto transition-all duration-500",
             charteVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           )}>
             <div className="text-center mb-12">
-              <span className="inline-flex items-center gap-2 bg-cobalt/20 px-4 py-2 rounded-full text-cobalt-light text-sm font-medium mb-6">
+              <span className="inline-flex items-center gap-2 bg-cobalt/20 px-4 py-2 rounded-full text-white text-sm font-medium mb-6">
                 <BookOpen className="w-4 h-4" />
                 Nos engagements
               </span>
               <h2 className="text-white mb-6">Notre Charte</h2>
-              <p className="text-white/70 text-lg max-w-2xl mx-auto">
+              <p className="text-white/90 text-lg max-w-2xl mx-auto">
                 Ensemble pour un Monde Juste et Bienveillant. Nous nous engageons à cultiver 
                 une culture du bien, de la justice et de la protection des plus vulnérables.
               </p>
             </div>
 
             <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/10">
-              <p className="text-white/80 text-lg leading-relaxed mb-8">
+              <p className="text-white/90 text-lg leading-relaxed mb-8">
                 Chez Renaître de Nouveau, nous croyons fermement qu'il est de notre devoir de 
                 faire droit aux orphelins et de défendre les veuves, tout en recherchant 
                 activement la justice pour tous. Nous nous tenons aux côtés des opprimés, 
@@ -218,7 +219,7 @@ const About = () => {
                 ))}
               </div>
 
-              <p className="text-white/60 text-center mt-8 text-sm">
+              <p className="text-white/90 text-center mt-8 text-sm">
                 En travaillant ensemble, nous pouvons construire un avenir où chacun peut vivre 
                 dans la dignité et l'équité.
               </p>

@@ -22,20 +22,21 @@ import healthImg from "@/assets/health-care.jpg";
 import foodImg from "@/assets/food-security.jpg";
 import volunteersImg from "@/assets/volunteers.jpg";
 import { projectsApi, imgUrl, zonesApi, Zone } from "@/lib/api";
+import { preloaded } from "@/lib/preload";
 
 const Actions = () => {
   const location = useLocation();
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
-  const [projectUpdates, setProjectUpdates] = useState<any[]>([]);
+  const [projectUpdates, setProjectUpdates] = useState<any[]>(preloaded().projects ?? []);
 
   useEffect(() => {
-    projectsApi.list().then(setProjectUpdates).catch(() => setProjectUpdates([]));
+    projectsApi.list().then(setProjectUpdates).catch(() => {});
   }, []);
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
-  const [zones, setZones] = useState<Zone[]>([]);
+  const [zones, setZones] = useState<Zone[]>(preloaded().zones ?? []);
 
   useEffect(() => {
-    zonesApi.list().then(setZones).catch(() => setZones([]));
+    zonesApi.list().then(setZones).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -171,7 +172,7 @@ const Actions = () => {
         <div className="container-custom relative z-10">
           <div
             className={cn(
-              "max-w-3xl transition-all duration-700",
+              "max-w-3xl transition-all duration-500",
               heroVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-10",
@@ -181,7 +182,7 @@ const Actions = () => {
               6 axes d'intervention
             </span>
             <h1 className="text-white mb-6">Nos Actions & Projets</h1>
-            <p className="text-xl text-white/80 leading-relaxed">
+            <p className="text-xl text-white/90 leading-relaxed">
               Des actions concrètes pour transformer des vies. Chaque projet est
               conçu pour accompagner les bénéficiaires vers l'autonomie et
               l'épanouissement.
@@ -317,7 +318,7 @@ const Actions = () => {
       <section className="py-20 bg-cobalt">
         <div className="container-custom text-center">
           <h2 className="text-white mb-6">Prêt à faire la différence ?</h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
             Chaque contribution compte. Rejoignez-nous dans notre mission de
             transformation des vies.
           </p>

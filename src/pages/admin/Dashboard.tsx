@@ -1,11 +1,40 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getToken, setToken, imgUrl, newsApi, videosApi, projectsApi, teamApi, zonesApi } from "@/lib/api";
+import { getToken, setToken, imgUrl, newsApi, videosApi, projectsApi, teamApi, zonesApi, bilanAnneesApi, bilanLignesApi, bilanBlocsApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type Tab = "news" | "videos" | "projects" | "team" | "zones";
+type Tab = "news" | "videos" | "projects" | "team" | "zones" | "bilan_annees" | "bilan_lignes" | "bilan_blocs";
+
+// Emplacements des textes et photos sur la page /bilan
+const SECTIONS_BILAN: Record<string, string> = {
+  essentiel: "1. L'essentiel",
+  note_enfants: "2. Note sous le graphique des enfants",
+  note_toli: "2. Note sous le graphique de Toli",
+  lecture: "2. Comment lire ces chiffres (une ligne = un point)",
+  actions: "3. Nos actions au Bénin (une ligne = un point)",
+  photo_benin: "3. Photo – actions au Bénin (texte = légende)",
+  note_france: "4. Note sous le tableau France",
+  photo_france: "4. Photo – mobilisation en France (texte = légende)",
+  note_comptes: "5. Note sous le graphique des comptes",
+  note_repartition: "5. Note sous la répartition des dépenses",
+  perspectives: "6. Perspectives (une ligne = un point)",
+  sources: "Sources (bas de page)",
+};
+
+const CHAMPS_ANNEE: { cle: string; libelle: string; texte?: boolean }[] = [
+  { cle: "annee", libelle: "Année" },
+  { cle: "enfants", libelle: "Enfants soutenus au Bénin" },
+  { cle: "veuves", libelle: "Veuves soutenues" },
+  { cle: "enfants_toli", libelle: "Enfants suivis à Toli" },
+  { cle: "toli_action", libelle: "Action à Toli (ex. : suivi scolaire)", texte: true },
+  { cle: "recettes", libelle: "Recettes (€)" },
+  { cle: "depenses", libelle: "Dépenses (€)" },
+  { cle: "dep_benin", libelle: "Dont actions au Bénin (€)" },
+  { cle: "dep_achats", libelle: "Dont achats (€)" },
+  { cle: "dep_autres", libelle: "Dont autres frais (€)" },
+];
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -18,7 +47,7 @@ export default function AdminDashboard() {
     if (!getToken()) navigate("/admin");
   }, [navigate]);
 
-  const apiFor = { news: newsApi, videos: videosApi, projects: projectsApi, team: teamApi, zones: zonesApi }[tab];
+  const apiFor = { news: newsApi, videos: videosApi, projects: projectsApi, team: teamApi, zones: zonesApi, bilan_annees: bilanAnneesApi, bilan_lignes: bilanLignesApi, bilan_blocs: bilanBlocsApi }[tab];
 
   const load = async () => {
     setLoading(true);
@@ -55,13 +84,16 @@ export default function AdminDashboard() {
       projects: { project_name: "", title: "", content: "" },
       team: { name: "", role: "", team_group: "", bio: "", order_index: 0 },
       zones: { country: "", prepositional_phrase: "", city: "", address: "", description: "", map_url: "", order_index: 0 },
+      bilan_annees: { annee: new Date().getFullYear() },
+      bilan_lignes: { type: "benin", periode: String(new Date().getFullYear()), action: "", lieu: "", personnes: "", ordre: 0 },
+      bilan_blocs: { section: "actions", contenu: "", ordre: 0 },
     };
     setEditing({ ...defaults[tab], id: null });
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    const isFormData = tab === "news" || tab === "projects" || tab === "team";
+    const isFormData = tab === "news" || tab === "projects" || tab === "team" || tab === "bilan_blocs";
     let payload: any;
 
     if (isFormData) {
@@ -83,10 +115,15 @@ export default function AdminDashboard() {
       payload = editing;
     }
 
-    if (editing.id) {
-      await apiFor.update(editing.id, payload);
-    } else {
-      await apiFor.create(payload);
+    try {
+      if (editing.id) {
+        await apiFor.update(editing.id, payload);
+      } else {
+        await apiFor.create(payload);
+      }
+    } catch (err: any) {
+      window.alert(err?.message || "L'enregistrement a échoué.");
+      return;
     }
     setEditing(null);
     load();
@@ -98,7 +135,29 @@ export default function AdminDashboard() {
     { key: "projects", label: "Avancées de projets" },
     { key: "team", label: "Équipe" },
     { key: "zones", label: "Zones d'intervention" },
+    { key: "bilan_annees", label: "Bilan – chiffres par année" },
+    { key: "bilan_lignes", label: "Bilan – tableaux" },
+    { key: "bilan_blocs", label: "Bilan – textes et photos" },
   ];
+
+  const libelle = (item: any) => {
+    if (tab === "bilan_annees") return `Année ${item.annee}`;
+    if (tab === "bilan_lignes") return `${item.periode || ""} – ${item.action}`;
+    if (tab === "bilan_blocs") return SECTIONS_BILAN[item.section] || item.section;
+    return item.title || item.name || item.country;
+  };
+  const detail = (item: any) => {
+    if (tab === "bilan_annees")
+      return [
+        item.enfants != null && `${item.enfants} enfants`,
+        item.veuves != null && `${item.veuves} veuves`,
+        item.recettes != null && `recettes ${Math.round(Number(item.recettes))} €`,
+        item.depenses != null && `dépenses ${Math.round(Number(item.depenses))} €`,
+      ].filter(Boolean).join(" · ") || "Aucun chiffre saisi";
+    if (tab === "bilan_lignes") return `${item.type === "france" ? "France" : "Bénin"} · ${item.personnes || ""}`;
+    if (tab === "bilan_blocs") return item.contenu;
+    return item.project_name || item.role || item.youtube_url || item.address || "";
+  };
 
   return (
     <div className="min-h-screen bg-muted/20">
@@ -121,6 +180,12 @@ export default function AdminDashboard() {
             </button>
           ))}
         </div>
+
+        {tab.startsWith("bilan") && (
+          <p className="mb-4 rounded-md border bg-background p-3 text-sm text-muted-foreground">
+            Ces informations forment la page publique <a href="/bilan" target="_blank" rel="noopener" className="underline">Nos actions et nos comptes</a>. Laissez vide un chiffre inconnu : il ne sera pas affiché. La page se met à jour quelques secondes après l'enregistrement.
+          </p>
+        )}
 
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold">{tabs.find((t) => t.key === tab)?.label}</h2>
@@ -155,6 +220,10 @@ export default function AdminDashboard() {
                 <Input placeholder="Rôle" value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value })} required />
                 <Input placeholder="Groupe / pays (ex: France, Bénin, Stagiaires)" value={editing.team_group || ""} onChange={(e) => setEditing({ ...editing, team_group: e.target.value })} />
                 <Textarea placeholder="Bio (optionnel)" value={editing.bio || ""} onChange={(e) => setEditing({ ...editing, bio: e.target.value })} rows={3} />
+                <label className="text-sm block">
+                  Ordre d'affichage dans son groupe (1 = en premier)
+                  <Input type="number" min={0} value={editing.order_index ?? 0} onChange={(e) => setEditing({ ...editing, order_index: Number(e.target.value) })} />
+                </label>
               </>
             )}
             {tab === "zones" && (
@@ -168,7 +237,64 @@ export default function AdminDashboard() {
                 <Input type="number" placeholder="Ordre d'affichage (0, 1, 2...)" value={editing.order_index ?? 0} onChange={(e) => setEditing({ ...editing, order_index: Number(e.target.value) })} />
               </>
             )}
-            {(tab === "news" || tab === "projects" || tab === "team") && (
+            {tab === "bilan_annees" && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {CHAMPS_ANNEE.map((c) => (
+                  <label key={c.cle} className="text-sm font-medium">
+                    {c.libelle}
+                    <Input
+                      type={c.texte ? "text" : "number"}
+                      step={c.texte ? undefined : "any"}
+                      value={editing[c.cle] ?? ""}
+                      required={c.cle === "annee"}
+                      onChange={(e) => setEditing({ ...editing, [c.cle]: e.target.value })}
+                      className="mt-1 font-normal"
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
+            {tab === "bilan_lignes" && (
+              <>
+                <label className="text-sm font-medium block">
+                  Tableau
+                  <select
+                    value={editing.type}
+                    onChange={(e) => setEditing({ ...editing, type: e.target.value })}
+                    className="mt-1 block w-full rounded-md border bg-background px-3 py-2 font-normal"
+                  >
+                    <option value="benin">Nos actions au Bénin</option>
+                    <option value="france">Notre mobilisation en France</option>
+                  </select>
+                </label>
+                <Input placeholder="Année ou date (ex. : 2026, Septembre 2026)" value={editing.periode || ""} onChange={(e) => setEditing({ ...editing, periode: e.target.value })} required />
+                <Input placeholder={editing.type === "france" ? "Événement" : "Action"} value={editing.action || ""} onChange={(e) => setEditing({ ...editing, action: e.target.value })} required />
+                {editing.type !== "france" && (
+                  <Input placeholder="Lieu" value={editing.lieu || ""} onChange={(e) => setEditing({ ...editing, lieu: e.target.value })} />
+                )}
+                <Input placeholder={editing.type === "france" ? "Public rencontré (ex. : 500 personnes)" : "Personnes aidées (ex. : 103 enfants)"} value={editing.personnes || ""} onChange={(e) => setEditing({ ...editing, personnes: e.target.value })} />
+                <Input type="number" placeholder="Ordre d'affichage (0 = en haut)" value={editing.ordre ?? 0} onChange={(e) => setEditing({ ...editing, ordre: Number(e.target.value) })} />
+              </>
+            )}
+            {tab === "bilan_blocs" && (
+              <>
+                <label className="text-sm font-medium block">
+                  Emplacement sur la page
+                  <select
+                    value={editing.section}
+                    onChange={(e) => setEditing({ ...editing, section: e.target.value })}
+                    className="mt-1 block w-full rounded-md border bg-background px-3 py-2 font-normal"
+                  >
+                    {Object.entries(SECTIONS_BILAN).map(([k, v]) => (
+                      <option key={k} value={k}>{v}</option>
+                    ))}
+                  </select>
+                </label>
+                <Textarea placeholder={editing.section?.startsWith("photo") ? "Légende de la photo" : "Texte"} value={editing.contenu || ""} onChange={(e) => setEditing({ ...editing, contenu: e.target.value })} required rows={5} />
+                <Input type="number" placeholder="Ordre d'affichage (0 = en premier)" value={editing.ordre ?? 0} onChange={(e) => setEditing({ ...editing, ordre: Number(e.target.value) })} />
+              </>
+            )}
+            {(tab === "news" || tab === "projects" || tab === "team" || (tab === "bilan_blocs" && editing.section?.startsWith("photo"))) && (
               <div>
                 <label className="text-sm font-medium block mb-1">Image</label>
                 <input id="file-upload" type="file" accept="image/*" multiple={tab === "news"} />
@@ -194,10 +320,8 @@ export default function AdminDashboard() {
                     <img src={imgUrl(item.image || item.photo)} alt="" className="w-12 h-12 object-cover rounded" />
                   )}
                   <div className="min-w-0">
-                    <p className="font-medium truncate">{item.title || item.name || item.country}</p>
-                    <p className="text-sm text-muted-foreground truncate">
-                      {item.project_name || item.role || item.youtube_url || item.address || ""}
-                    </p>
+                    <p className="font-medium truncate">{libelle(item)}</p>
+                    <p className="text-sm text-muted-foreground truncate">{detail(item)}</p>
                   </div>
                 </div>
                 <div className="flex gap-2 flex-shrink-0">

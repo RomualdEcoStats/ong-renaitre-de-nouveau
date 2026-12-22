@@ -4,15 +4,16 @@ import { Heart, Users, ArrowDown, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-humanitarian.jpg";
 import { zonesApi } from "@/lib/api";
+import { preloaded } from "@/lib/preload";
 
 const HeroSection = () => {
-  const [zoneCount, setZoneCount] = useState<number | null>(null);
+  const [zoneCount, setZoneCount] = useState<number | null>(preloaded().zones?.length ?? null);
 
   useEffect(() => {
     zonesApi
       .list()
       .then((zones) => setZoneCount(zones.length))
-      .catch(() => setZoneCount(null));
+      .catch(() => {});
   }, []);
 
   const scrollToAbout = () => {
@@ -48,7 +49,7 @@ const HeroSection = () => {
 
         {/* Subtitle */}
         <p
-          className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 animate-fade-in-up"
+          className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto mb-10 animate-fade-in-up"
           style={{ animationDelay: "0.2s" }}
         >
           Accompagner vers l'autonomie les orphelins, les veuves et les jeunes
@@ -97,7 +98,7 @@ const HeroSection = () => {
               <div className="text-3xl md:text-4xl font-bold text-cobalt-light mb-1">
                 {stat.value}
               </div>
-              <div className="text-sm text-white/70">{stat.label}</div>
+              <div className="text-sm text-white/90">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -105,7 +106,7 @@ const HeroSection = () => {
         {/* Scroll Indicator */}
         {/* <button
           onClick={scrollToAbout}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors animate-bounce"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/90 hover:text-white transition-colors animate-bounce"
         >
           <span className="text-xs uppercase tracking-widest">Découvrir</span>
           <ArrowDown className="w-5 h-5" />

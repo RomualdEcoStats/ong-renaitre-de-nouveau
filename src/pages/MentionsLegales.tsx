@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import Layout from '@/components/layout/Layout';
 import { zonesApi, Zone } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 const MentionsLegales = () => {
-  const [franceZone, setFranceZone] = useState<Zone | null>(null);
+  const [franceZone, setFranceZone] = useState<Zone | null>(
+    (preloaded().zones ?? []).find((z) => z.country === 'France') || null
+  );
 
   useEffect(() => {
     zonesApi
       .list()
       .then((zones) => setFranceZone(zones.find((z) => z.country === 'France') || null))
-      .catch(() => setFranceZone(null));
+      .catch(() => {});
   }, []);
 
   return (
@@ -17,7 +20,7 @@ const MentionsLegales = () => {
       <section className="pt-32 pb-16 bg-gradient-to-br from-cobalt via-cobalt to-cobalt-dark text-white">
         <div className="container-custom">
           <h1 className="text-white mb-4">Mentions légales</h1>
-          <p className="text-white/80">Dernière mise à jour : décembre 2026</p>
+          <p className="text-white/90">Dernière mise à jour : décembre 2026</p>
         </div>
       </section>
 

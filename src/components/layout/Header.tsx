@@ -41,6 +41,7 @@ const Header = () => {
         { name: "Missions & Valeurs", path: "/about#missions" },
         { name: "Notre Charte", path: "/about#charte" },
         { name: "Zone d'intervention", path: "/about#zones" },
+        { name: "Nos actions et nos comptes", path: "/bilan" },
       ],
     },
     {
@@ -87,7 +88,7 @@ const Header = () => {
                             "bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent",
                             isScrolled
                               ? "text-storm hover:text-cobalt"
-                              : "text-white hover:text-white/80",
+                              : "text-white hover:text-white/90",
                           )}
                         >
                           {link.name}
@@ -116,7 +117,7 @@ const Header = () => {
                           "nav-link px-4 py-2 rounded-lg transition-colors",
                           isScrolled
                             ? "text-storm hover:text-cobalt"
-                            : "text-white hover:text-white/80",
+                            : "text-white hover:text-white/90",
                           location.pathname === link.path && "text-cobalt",
                         )}
                       >
@@ -156,6 +157,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isMobileMenuOpen}
             className={cn(
               "lg:hidden p-2 rounded-lg transition-colors",
               isScrolled ? "text-storm" : "text-white",

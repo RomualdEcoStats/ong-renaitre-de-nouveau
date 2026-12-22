@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useState, useEffect } from 'react';
 import { videosApi, zonesApi, Zone } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 const extractYoutubeId = (url: string): string | null => {
   const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
@@ -11,15 +12,21 @@ const extractYoutubeId = (url: string): string | null => {
 
 const DEFAULT_VIDEO_ID = 'Ld3j1YLSOVc';
 
+const firstVideo = () => (preloaded().videos ?? [])[0];
+
 const VideoSection = () => {
   const [sectionRef, isVisible] = useScrollAnimation<HTMLElement>();
   const [isPlaying, setIsPlaying] = useState(false);
-  const [videoId, setVideoId] = useState(DEFAULT_VIDEO_ID);
-  const [videoDescription, setVideoDescription] = useState<string | null>(null);
-  const [zones, setZones] = useState<Zone[]>([]);
+  const [videoId, setVideoId] = useState(
+    () => (firstVideo() && extractYoutubeId(firstVideo().youtube_url)) || DEFAULT_VIDEO_ID
+  );
+  const [videoDescription, setVideoDescription] = useState<string | null>(
+    () => firstVideo()?.description || null
+  );
+  const [zones, setZones] = useState<Zone[]>(preloaded().zones ?? []);
 
   useEffect(() => {
-    zonesApi.list().then(setZones).catch(() => setZones([]));
+    zonesApi.list().then(setZones).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -44,17 +51,17 @@ const VideoSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <div className={cn(
-            "transition-all duration-700",
+            "transition-all duration-500",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
           )}>
-            <span className="inline-flex items-center gap-2 bg-cobalt/20 px-4 py-2 rounded-full text-cobalt-light text-sm font-medium mb-6">
+            <span className="inline-flex items-center gap-2 bg-cobalt/20 px-4 py-2 rounded-full text-white text-sm font-medium mb-6">
               Découvrez notre action
             </span>
             <h2 className="text-white mb-6">
               Ensemble, nous créons un{' '}
               <span className="text-cobalt-light">impact durable</span>
             </h2>
-            <p className="text-white/70 text-lg mb-8 leading-relaxed">
+            <p className="text-white/90 text-lg mb-8 leading-relaxed">
               Découvrez comment Renaître de Nouveau transforme des vies {zones.map((z) => z.prepositional_phrase).join(' et ')}.
               Nos équipes sur le terrain travaillent chaque jour pour offrir un avenir meilleur
               aux orphelins, aux veuves et aux jeunes en difficulté.
@@ -74,7 +81,7 @@ const VideoSection = () => {
                   style={{ transitionDelay: `${index * 100}ms` }}
                 >
                   <div className="w-2 h-2 bg-cobalt-light rounded-full" />
-                  <span className="text-white/80">{point}</span>
+                  <span className="text-white/90">{point}</span>
                 </div>
               ))}
             </div>
@@ -82,7 +89,7 @@ const VideoSection = () => {
 
           {/* Video */}
           <div className={cn(
-            "relative transition-all duration-700 delay-200",
+            "relative transition-all duration-500 delay-200",
             isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
           )}>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-storm-light">
@@ -104,6 +111,7 @@ const VideoSection = () => {
                   <div className="absolute inset-0 bg-storm/40 flex items-center justify-center">
                     <button
                       onClick={() => setIsPlaying(true)}
+                      aria-label="Lire la vidéo"
                       className="w-20 h-20 bg-cobalt rounded-full flex items-center justify-center shadow-cobalt hover:scale-110 transition-transform duration-300 group"
                     >
                       <Play className="w-8 h-8 text-white ml-1 group-hover:scale-110 transition-transform" />
@@ -114,7 +122,7 @@ const VideoSection = () => {
             </div>
 
             {videoDescription && (
-              <p className="mt-4 text-white/70 text-sm leading-relaxed">
+              <p className="mt-4 text-white/90 text-sm leading-relaxed">
                 {videoDescription}
               </p>
             )}

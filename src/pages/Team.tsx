@@ -4,6 +4,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Users, MapPin, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { teamApi, imgUrl } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 type Member = {
   id: number;
@@ -17,23 +18,35 @@ type Member = {
 const Team = () => {
   const [heroRef, heroVisible] = useScrollAnimation<HTMLElement>();
   const [contentRef, contentVisible] = useScrollAnimation<HTMLElement>();
-  const [members, setMembers] = useState<Member[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [members, setMembers] = useState<Member[]>(preloaded().team ?? []);
+  const [loading, setLoading] = useState(!preloaded().team);
 
   useEffect(() => {
     teamApi
       .list()
       .then(setMembers)
-      .catch(() => setMembers([]))
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
-  const groups = members.reduce<Record<string, Member[]>>((acc, m) => {
-    const key = m.team_group || 'Équipe';
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(m);
-    return acc;
-  }, {});
+  // Ordre des groupes : France, puis Bénin, puis les autres ; les anciens stagiaires en dernier.
+  const rangGroupe = (g: string) => {
+    const n = g.toLowerCase();
+    if (n.startsWith('ancien')) return 9;
+    if (n === 'france') return 0;
+    if (n.startsWith('b') && n.includes('nin')) return 1;
+    return 5;
+  };
+  const groups = Object.fromEntries(
+    Object.entries(
+      members.reduce<Record<string, Member[]>>((acc, m) => {
+        const key = m.team_group || 'Équipe';
+        if (!acc[key]) acc[key] = [];
+        acc[key].push(m);
+        return acc;
+      }, {})
+    ).sort(([a], [b]) => rangGroupe(a) - rangGroupe(b))
+  );
 
   const TeamCard = ({ member, index }: { member: Member; index: number }) => (
     <div
@@ -75,7 +88,7 @@ const Team = () => {
         <div className="container-custom relative z-10">
           <div
             className={cn(
-              'max-w-3xl transition-all duration-700',
+              'max-w-3xl transition-all duration-500',
               heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             )}
           >
@@ -84,7 +97,7 @@ const Team = () => {
               Notre équipe
             </span>
             <h1 className="text-white mb-6">Les visages de l'espoir</h1>
-            <p className="text-xl text-white/80 leading-relaxed">
+            <p className="text-xl text-white/90 leading-relaxed">
               Des hommes et des femmes dévoués qui travaillent chaque jour pour transformer
               des vies en France et au Bénin.
             </p>
@@ -104,19 +117,21 @@ const Team = () => {
               <div key={groupName} className="mb-16 last:mb-0">
                 <div
                   className={cn(
-                    'text-center mb-12 transition-all duration-700',
+                    'text-center mb-12 transition-all duration-500',
                     contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                   )}
                 >
-                  <div className="inline-flex items-center gap-2 badge-primary mb-4">
-                    <MapPin className="w-4 h-4" />
-                    {groupName}
-                  </div>
-                  <h2>Équipe {groupName}</h2>
+                  {rangGroupe(groupName) <= 1 && (
+                    <div className="inline-flex items-center gap-2 badge-primary mb-4">
+                      <MapPin className="w-4 h-4" />
+                      {groupName}
+                    </div>
+                  )}
+                  <h2>{rangGroupe(groupName) <= 1 ? `Équipe ${groupName}` : groupName}</h2>
                 </div>
                 <div
                   className={cn(
-                    'grid sm:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-700',
+                    'grid sm:grid-cols-2 lg:grid-cols-4 gap-6 transition-all duration-500',
                     contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                   )}
                 >
@@ -134,7 +149,7 @@ const Team = () => {
       <section className="py-20 bg-cobalt">
         <div className="container-custom text-center">
           <h2 className="text-white mb-6">Rejoignez notre équipe</h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
             Vous souhaitez mettre vos compétences au service d'une cause noble ?
             Devenez bénévole ou stagiaire chez Renaître de Nouveau.
           </p>

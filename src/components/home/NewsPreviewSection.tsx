@@ -4,6 +4,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Newspaper, Calendar, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { newsApi, imgUrl } from '@/lib/api';
+import { preloaded } from '@/lib/preload';
 
 type NewsItem = {
   id: number;
@@ -27,13 +28,13 @@ const formatDate = (dateStr: string) => {
 
 const NewsPreviewSection = () => {
   const [sectionRef, isVisible] = useScrollAnimation<HTMLElement>();
-  const [items, setItems] = useState<NewsItem[]>([]);
+  const [items, setItems] = useState<NewsItem[]>((preloaded().news ?? []).slice(0, 3));
 
   useEffect(() => {
     newsApi
       .list()
       .then((all: NewsItem[]) => setItems(all.slice(0, 3)))
-      .catch(() => setItems([]));
+      .catch(() => {});
   }, []);
 
   // Rien à afficher tant qu'il n'y a pas d'actualité publiée
@@ -44,7 +45,7 @@ const NewsPreviewSection = () => {
       <div className="container-custom">
         <div
           className={cn(
-            'flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 transition-all duration-700',
+            'flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 transition-all duration-500',
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           )}
         >
@@ -66,7 +67,7 @@ const NewsPreviewSection = () => {
 
         <div
           className={cn(
-            'grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700',
+            'grid sm:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500',
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           )}
         >

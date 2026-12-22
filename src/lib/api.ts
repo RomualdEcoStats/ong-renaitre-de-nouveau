@@ -77,3 +77,35 @@ export const zonesApi = {
   update: (id: number, data: Partial<Zone>) => request(`/api/zones/${id}`, { method: "PUT", body: data, auth: true }),
   remove: (id: number) => request(`/api/zones/${id}`, { method: "DELETE", auth: true }),
 };
+
+// Bilan public (page /bilan), modifiable depuis l'admin
+export type BilanAnnee = {
+  id: number;
+  annee: number;
+  enfants: number | null;
+  veuves: number | null;
+  enfants_toli: number | null;
+  toli_action: string | null;
+  recettes: number | string | null;
+  depenses: number | string | null;
+  dep_benin: number | string | null;
+  dep_achats: number | string | null;
+  dep_autres: number | string | null;
+};
+export type BilanLigne = { id: number; type: "benin" | "france"; periode: string | null; action: string; lieu: string | null; personnes: string | null; ordre: number };
+export type BilanBloc = { id: number; section: string; titre: string | null; contenu: string; image: string | null; ordre: number };
+export type Bilan = { annees: BilanAnnee[]; lignes: BilanLigne[]; blocs: BilanBloc[]; mis_a_jour: string | null };
+
+export const bilanApi = {
+  get: (): Promise<Bilan> => request("/api/bilan"),
+};
+const crud = (base: string, formData = false) => ({
+  list: () => request(base),
+  create: (data: any) => request(base, { method: "POST", body: data, auth: true }),
+  update: (id: number, data: any) => request(`${base}/${id}`, { method: "PUT", body: data, auth: true }),
+  remove: (id: number) => request(`${base}/${id}`, { method: "DELETE", auth: true }),
+  formData,
+});
+export const bilanAnneesApi = crud("/api/bilan/annees");
+export const bilanLignesApi = crud("/api/bilan/lignes");
+export const bilanBlocsApi = crud("/api/bilan/blocs", true);
