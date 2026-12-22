@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { carteUrl, adresseAffichee } from "@/lib/carte";
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MapPin, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -23,8 +24,9 @@ const MapSection = () => {
 
   return (
     <section
+      id="zones"
       ref={sectionRef}
-      className="section-padding bg-warm-white"
+      className="section-padding bg-warm-white scroll-mt-24"
     >
       <div className="container-custom">
         {/* Section Header */}
@@ -60,7 +62,7 @@ const MapSection = () => {
               {/* Map */}
               <div className="h-64 bg-muted">
                 <iframe
-                  src={zone.map_url}
+                  src={carteUrl(zone)}
                   className="w-full h-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -85,7 +87,7 @@ const MapSection = () => {
                       )}
                     </div>
                     <p className="text-muted-foreground text-sm mb-2">
-                      {zone.address}
+                      {adresseAffichee(zone.address)}
                     </p>
                     {zone.description && (
                       <p className="text-muted-foreground">

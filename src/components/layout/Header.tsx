@@ -73,7 +73,9 @@ const Header = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <img src={logo} alt="Logo Renaître de Nouveau" className="h-20" />
+          <Link to="/" aria-label="Retour à l'accueil" className="shrink-0">
+            <img src={logo} alt="Logo Renaître de Nouveau" className="h-20" />
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:block">

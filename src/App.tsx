@@ -33,8 +33,15 @@ const RouteMeta = () => {
   useEffect(() => {
     // Chaque nouvelle page s'ouvre en haut (sauf lien vers une ancre précise).
     if (hash) {
-      const cible = document.getElementById(hash.slice(1));
-      if (cible) { cible.scrollIntoView(); return; }
+      let essais = 0;
+      let minuterie: ReturnType<typeof setTimeout>;
+      const chercher = () => {
+        const cible = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (cible) return cible.scrollIntoView();
+        if (++essais < 30) minuterie = setTimeout(chercher, 100);
+      };
+      chercher();
+      return () => clearTimeout(minuterie);
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);

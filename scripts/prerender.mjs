@@ -45,7 +45,7 @@ async function principal() {
       ? JSON.parse(await fs.readFile(process.env.FIXTURE, "utf8"))
       : Object.fromEntries(
           await Promise.all(
-            [["news", "/api/news"], ["team", "/api/team"], ["projects", "/api/projects"], ["videos", "/api/videos"], ["zones", "/api/zones"], ["bilan", "/api/bilan"]].map(
+            [["news", "/api/news"], ["team", "/api/team"], ["projects", "/api/projects"], ["videos", "/api/videos"], ["zones", "/api/zones"], ["bilan", "/api/bilan"], ["chiffres", "/api/chiffres"]].map(
               async ([cle, chemin]) => [cle, await lire(chemin)]
             )
           )

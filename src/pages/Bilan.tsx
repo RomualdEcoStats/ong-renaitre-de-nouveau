@@ -210,9 +210,24 @@ const Bilan = () => {
               </dl>
             )}
 
-            {bloc("essentiel") && (
+            {(bloc("essentiel") || bloc("methode")) && (
               <Section id="essentiel" numero={++n} titre="L'essentiel">
-                <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{bloc("essentiel")}</p>
+                {bloc("essentiel") && (
+                  <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{bloc("essentiel")}</p>
+                )}
+                {bloc("methode") && (
+                  <div id="comment-nous-comptons" className="mt-8 max-w-3xl scroll-mt-28 rounded-2xl border border-border bg-card p-6">
+                    <h3 className="mb-3 text-xl font-bold">Comment nous comptons nos bénéficiaires</h3>
+                    <ul className="list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                      {bloc("methode")!
+                        .split("\n")
+                        .filter((l) => l.trim())
+                        .map((l) => (
+                          <li key={l}>{l}</li>
+                        ))}
+                    </ul>
+                  </div>
+                )}
               </Section>
             )}
 

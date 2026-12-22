@@ -106,6 +106,8 @@ const crud = (base: string, formData = false) => ({
   remove: (id: number) => request(`${base}/${id}`, { method: "DELETE", auth: true }),
   formData,
 });
+export type Chiffre = { id: number; valeur: string; libelle: string; lien: string | null; ordre: number; affiche: string | null };
+export const chiffresApi = crud("/api/chiffres");
 export const bilanAnneesApi = crud("/api/bilan/annees");
 export const bilanLignesApi = crud("/api/bilan/lignes");
 export const bilanBlocsApi = crud("/api/bilan/blocs", true);

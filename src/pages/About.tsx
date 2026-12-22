@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { carteUrl, adresseAffichee } from "@/lib/carte";
 import { useLocation } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
@@ -245,7 +246,7 @@ const About = () => {
               <div key={zone.id} className="bg-white rounded-2xl overflow-hidden shadow-soft">
                 <div className="h-64 bg-muted">
                   <iframe
-                    src={zone.map_url}
+                    src={carteUrl(zone)}
                     className="w-full h-full border-0"
                     loading="lazy"
                     title={`Carte ${zone.country}`}
@@ -255,7 +256,7 @@ const About = () => {
                   <h3 className="text-xl font-bold mb-2">
                     {zone.country}{zone.city ? ` - ${zone.city}` : ''}
                   </h3>
-                  <p className="text-muted-foreground mb-2">{zone.address}</p>
+                  <p className="text-muted-foreground mb-2">{adresseAffichee(zone.address)}</p>
                   {zone.description && (
                     <p className="text-muted-foreground text-sm">{zone.description}</p>
                   )}

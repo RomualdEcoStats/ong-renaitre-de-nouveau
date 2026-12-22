@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getToken, setToken, imgUrl, newsApi, videosApi, projectsApi, teamApi, zonesApi, bilanAnneesApi, bilanLignesApi, bilanBlocsApi } from "@/lib/api";
+import { getToken, setToken, imgUrl, newsApi, videosApi, projectsApi, teamApi, zonesApi, bilanAnneesApi, bilanLignesApi, bilanBlocsApi, chiffresApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type Tab = "news" | "videos" | "projects" | "team" | "zones" | "bilan_annees" | "bilan_lignes" | "bilan_blocs";
+type Tab = "chiffres" | "news" | "videos" | "projects" | "team" | "zones" | "bilan_annees" | "bilan_lignes" | "bilan_blocs";
 
 // Emplacements des textes et photos sur la page /bilan
 const SECTIONS_BILAN: Record<string, string> = {
   essentiel: "1. L'essentiel",
+  methode: "1. Comment nous comptons nos bénéficiaires (une ligne = un point)",
   note_enfants: "2. Note sous le graphique des enfants",
   note_toli: "2. Note sous le graphique de Toli",
   lecture: "2. Comment lire ces chiffres (une ligne = un point)",
@@ -47,7 +48,7 @@ export default function AdminDashboard() {
     if (!getToken()) navigate("/admin");
   }, [navigate]);
 
-  const apiFor = { news: newsApi, videos: videosApi, projects: projectsApi, team: teamApi, zones: zonesApi, bilan_annees: bilanAnneesApi, bilan_lignes: bilanLignesApi, bilan_blocs: bilanBlocsApi }[tab];
+  const apiFor = { news: newsApi, videos: videosApi, projects: projectsApi, team: teamApi, zones: zonesApi, bilan_annees: bilanAnneesApi, bilan_lignes: bilanLignesApi, bilan_blocs: bilanBlocsApi, chiffres: chiffresApi }[tab];
 
   const load = async () => {
     setLoading(true);
@@ -84,6 +85,7 @@ export default function AdminDashboard() {
       projects: { project_name: "", title: "", content: "" },
       team: { name: "", role: "", team_group: "", bio: "", order_index: 0 },
       zones: { country: "", prepositional_phrase: "", city: "", address: "", description: "", map_url: "", order_index: 0 },
+      chiffres: { valeur: "", libelle: "", lien: "", ordre: 0 },
       bilan_annees: { annee: new Date().getFullYear() },
       bilan_lignes: { type: "benin", periode: String(new Date().getFullYear()), action: "", lieu: "", personnes: "", ordre: 0 },
       bilan_blocs: { section: "actions", contenu: "", ordre: 0 },
@@ -131,6 +133,7 @@ export default function AdminDashboard() {
 
   const tabs: { key: Tab; label: string }[] = [
     { key: "news", label: "Actualités" },
+    { key: "chiffres", label: "Chiffres de l'accueil" },
     { key: "videos", label: "Vidéos" },
     { key: "projects", label: "Avancées de projets" },
     { key: "team", label: "Équipe" },
@@ -141,6 +144,7 @@ export default function AdminDashboard() {
   ];
 
   const libelle = (item: any) => {
+    if (tab === "chiffres") return `${item.affiche ?? item.valeur} – ${item.libelle}`;
     if (tab === "bilan_annees") return `Année ${item.annee}`;
     if (tab === "bilan_lignes") return `${item.periode || ""} – ${item.action}`;
     if (tab === "bilan_blocs") return SECTIONS_BILAN[item.section] || item.section;
@@ -154,6 +158,7 @@ export default function AdminDashboard() {
         item.recettes != null && `recettes ${Math.round(Number(item.recettes))} €`,
         item.depenses != null && `dépenses ${Math.round(Number(item.depenses))} €`,
       ].filter(Boolean).join(" · ") || "Aucun chiffre saisi";
+    if (tab === "chiffres") return `${item.valeur.startsWith("auto:") ? "calculé automatiquement · " : ""}clic → ${item.lien || "aucun lien"}`;
     if (tab === "bilan_lignes") return `${item.type === "france" ? "France" : "Bénin"} · ${item.personnes || ""}`;
     if (tab === "bilan_blocs") return item.contenu;
     return item.project_name || item.role || item.youtube_url || item.address || "";
@@ -180,6 +185,14 @@ export default function AdminDashboard() {
             </button>
           ))}
         </div>
+
+        {tab === "chiffres" && (
+          <div className="mb-4 rounded-md border bg-background p-3 text-sm text-muted-foreground space-y-1">
+            <p>Ces chiffres s'affichent en haut de la page d'accueil, dans l'ordre choisi. Un clic sur un chiffre mène au lien indiqué.</p>
+            <p>Valeurs calculées toutes seules : <b>auto:pays</b> (nombre de zones d'intervention) et <b>auto:aides</b> (total des aides directes saisies dans « Bilan – chiffres par année »).</p>
+            <p>Liens utiles : /bilan#comment-nous-comptons, /bilan#enfants, /bilan#actions, /bilan#france, /bilan#comptes, /#zones, /actions, /volunteer, /donate.</p>
+          </div>
+        )}
 
         {tab.startsWith("bilan") && (
           <p className="mb-4 rounded-md border bg-background p-3 text-sm text-muted-foreground">
@@ -226,14 +239,25 @@ export default function AdminDashboard() {
                 </label>
               </>
             )}
+            {tab === "chiffres" && (
+              <>
+                <Input placeholder="Valeur affichée (ex. 50+), ou auto:pays / auto:aides" value={editing.valeur} onChange={(e) => setEditing({ ...editing, valeur: e.target.value })} required />
+                <Input placeholder="Texte sous le chiffre (ex. Bénévoles actifs)" value={editing.libelle} onChange={(e) => setEditing({ ...editing, libelle: e.target.value })} required />
+                <Input placeholder="Lien au clic (ex. /bilan#enfants), facultatif" value={editing.lien || ""} onChange={(e) => setEditing({ ...editing, lien: e.target.value })} />
+                <label className="text-sm block">
+                  Ordre d'affichage (1 = en premier)
+                  <Input type="number" min={0} value={editing.ordre ?? 0} onChange={(e) => setEditing({ ...editing, ordre: Number(e.target.value) })} />
+                </label>
+              </>
+            )}
             {tab === "zones" && (
               <>
                 <Input placeholder="Pays (ex: Togo)" value={editing.country} onChange={(e) => setEditing({ ...editing, country: e.target.value })} required />
                 <Input placeholder="Formulation (ex: au Togo, en France)" value={editing.prepositional_phrase} onChange={(e) => setEditing({ ...editing, prepositional_phrase: e.target.value })} required />
                 <Input placeholder="Ville / zone (optionnel, ex: Strasbourg)" value={editing.city || ""} onChange={(e) => setEditing({ ...editing, city: e.target.value })} />
-                <Input placeholder="Adresse à afficher" value={editing.address} onChange={(e) => setEditing({ ...editing, address: e.target.value })} required />
+                <Input placeholder="Adresse à afficher (laisser vide s'il n'y a pas encore d'adresse)" value={editing.address || ""} onChange={(e) => setEditing({ ...editing, address: e.target.value })} />
                 <Textarea placeholder="Description courte (optionnel)" value={editing.description || ""} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={2} />
-                <Input placeholder="URL carte Google Maps (embed)" value={editing.map_url} onChange={(e) => setEditing({ ...editing, map_url: e.target.value })} required />
+                <Input placeholder="Lieu sur la carte : adresse, ville ou pays (vide = tout le pays). Un lien Google Maps marche aussi." value={editing.map_url || ""} onChange={(e) => setEditing({ ...editing, map_url: e.target.value })} />
                 <Input type="number" placeholder="Ordre d'affichage (0, 1, 2...)" value={editing.order_index ?? 0} onChange={(e) => setEditing({ ...editing, order_index: Number(e.target.value) })} />
               </>
             )}

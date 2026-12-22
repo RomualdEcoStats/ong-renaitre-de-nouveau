@@ -3,18 +3,47 @@ import { Link } from "react-router-dom";
 import { Heart, Users, ArrowDown, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-humanitarian.jpg";
-import { zonesApi } from "@/lib/api";
+import { zonesApi, chiffresApi, type Chiffre } from "@/lib/api";
 import { preloaded } from "@/lib/preload";
+import { cn } from "@/lib/utils";
+
+// Chiffres par défaut, si l'API ne répond pas.
+const DEFAUT: Pick<Chiffre, "valeur" | "affiche" | "libelle" | "lien">[] = [
+  { valeur: "5 000+", affiche: "5 000+", libelle: "Bénéficiaires directs et indirects", lien: "/bilan#comment-nous-comptons" },
+  { valeur: "auto:aides", affiche: "1 200+", libelle: "Aides directes depuis 2020", lien: "/bilan#enfants" },
+  { valeur: "auto:pays", affiche: null, libelle: "Pays d'action", lien: "/#zones" },
+  { valeur: "6", affiche: "6", libelle: "Axes d'intervention", lien: "/actions" },
+  { valeur: "50+", affiche: "50+", libelle: "Bénévoles actifs", lien: "/volunteer" },
+];
+
+const COLONNES: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+  5: "md:grid-cols-5",
+  6: "md:grid-cols-3 lg:grid-cols-6",
+};
 
 const HeroSection = () => {
   const [zoneCount, setZoneCount] = useState<number | null>(preloaded().zones?.length ?? null);
+  const [chiffres, setChiffres] = useState<Chiffre[] | null>(preloaded().chiffres ?? null);
 
   useEffect(() => {
     zonesApi
       .list()
       .then((zones) => setZoneCount(zones.length))
       .catch(() => {});
+    chiffresApi
+      .list()
+      .then((c: Chiffre[]) => Array.isArray(c) && setChiffres(c))
+      .catch(() => {});
   }, []);
+
+  const liste = (chiffres && chiffres.length > 0 ? chiffres : DEFAUT).map((c) => ({
+    ...c,
+    affiche: c.affiche ?? (c.valeur === "auto:pays" ? (zoneCount !== null ? String(zoneCount) : "…") : c.valeur),
+  }));
 
   const scrollToAbout = () => {
     document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
@@ -85,22 +114,38 @@ const HeroSection = () => {
 
         {/* Stats */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-4xl mx-auto animate-fade-in-up"
+          className={cn(
+            "grid grid-cols-2 gap-4 md:gap-6 mx-auto animate-fade-in-up",
+            COLONNES[Math.min(liste.length, 6)] || "md:grid-cols-4",
+            liste.length >= 5 ? "max-w-5xl" : "max-w-4xl"
+          )}
           style={{ animationDelay: "0.6s" }}
         >
-          {[
-            { value: "5000+", label: "Bénéficiaires" },
-            { value: zoneCount !== null ? String(zoneCount) : "…", label: "Pays d'action" },
-            { value: "6", label: "Axes d'intervention" },
-            { value: "50+", label: "Bénévoles actifs" },
-          ].map((stat, index) => (
-            <div key={index} className="stat-card">
-              <div className="text-3xl md:text-4xl font-bold text-cobalt-light mb-1">
-                {stat.value}
-              </div>
-              <div className="text-sm text-white/90">{stat.label}</div>
-            </div>
-          ))}
+          {liste.map((stat, index) => {
+            const contenu = (
+              <>
+                <div className="text-3xl md:text-4xl font-bold text-cobalt-light mb-1">{stat.affiche}</div>
+                <div className="text-sm text-white/90">{stat.libelle}</div>
+              </>
+            );
+            const classe = cn(
+              "stat-card block",
+              liste.length % 2 === 1 && index === liste.length - 1 && "col-span-2 md:col-span-1",
+              stat.lien && "transition hover:bg-white/20 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            );
+            if (!stat.lien) return <div key={index} className={classe}>{contenu}</div>;
+            if (/^https?:/.test(stat.lien))
+              return (
+                <a key={index} href={stat.lien} className={classe} aria-label={`${stat.affiche} ${stat.libelle} : voir le détail`}>
+                  {contenu}
+                </a>
+              );
+            return (
+              <Link key={index} to={stat.lien} className={classe} aria-label={`${stat.affiche} ${stat.libelle} : voir le détail`}>
+                {contenu}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Scroll Indicator */}

@@ -143,6 +143,7 @@ const initDb = async () => {
   }
 
   await require("./bilan-init").initBilan(pool);
+  await require("./chiffres-init").initChiffres(pool);
 
   console.log("🚀 Base de données initialisée.");
 };

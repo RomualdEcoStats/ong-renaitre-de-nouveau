@@ -19,7 +19,7 @@ router.post("/", auth, async (req, res) => {
   try {
     const [result] = await pool.query(
       "INSERT INTO zones (country, prepositional_phrase, city, address, description, map_url, order_index) VALUES (?,?,?,?,?,?,?)",
-      [country, prepositional_phrase, city || null, address, description || null, map_url, order_index || 0]
+      [country, prepositional_phrase, city || null, address || "", description || null, map_url || "", order_index || 0]
     );
     res.status(201).json({ id: result.insertId });
   } catch (err) {
@@ -33,7 +33,7 @@ router.put("/:id", auth, async (req, res) => {
   try {
     await pool.query(
       "UPDATE zones SET country=?, prepositional_phrase=?, city=?, address=?, description=?, map_url=?, order_index=? WHERE id=?",
-      [country, prepositional_phrase, city || null, address, description || null, map_url, order_index || 0, req.params.id]
+      [country, prepositional_phrase, city || null, address || "", description || null, map_url || "", order_index || 0, req.params.id]
     );
     res.json({ success: true });
   } catch (err) {

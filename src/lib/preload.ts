@@ -10,6 +10,7 @@ export type PreloadedData = {
   videos?: any[];
   zones?: Zone[];
   bilan?: any;
+  chiffres?: any[];
 };
 
 declare global {

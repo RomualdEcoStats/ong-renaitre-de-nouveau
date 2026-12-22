@@ -9,6 +9,7 @@ const projectsRoutes = require("./routes/projects");
 const teamRoutes = require("./routes/team");
 const zonesRoutes = require("./routes/zones");
 const bilanRoutes = require("./routes/bilan");
+const chiffresRoutes = require("./routes/chiffres");
 const { regenerateAfterChanges } = require("./regenerate");
 
 const app = express();
@@ -28,5 +29,6 @@ app.use("/api/projects", projectsRoutes);
 app.use("/api/team", teamRoutes);
 app.use("/api/zones", zonesRoutes);
 app.use("/api/bilan", bilanRoutes);
+app.use("/api/chiffres", chiffresRoutes);
 
 module.exports = app;

@@ -95,7 +95,9 @@ const Footer = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
             {/* About Column */}
             <div className="lg:col-span-1">
-              <img src={logo} alt="Logo Renaître de Nouveau" className="h-20" />
+              <Link to="/" aria-label="Retour à l'accueil" className="inline-block">
+                <img src={logo} alt="Logo Renaître de Nouveau" className="h-20" />
+              </Link>
               <p className="text-white/90 mb-6 leading-relaxed">
                 Voir l'espoir renaître sur le visage de ceux et celles qui
                 pensent que tout est fini pour eux.
