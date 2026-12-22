@@ -11,6 +11,7 @@ import Team from "./pages/Team";
 import Contact from "./pages/Contact";
 import Volunteer from "./pages/Volunteer";
 import Donate from "./pages/Donate";
+import SoutenirArf from "./pages/SoutenirArf";
 import NotFound from "./pages/NotFound";
 import News from "./pages/News";
 import Bilan from "./pages/Bilan";
@@ -19,6 +20,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import MentionsLegales from "./pages/MentionsLegales";
 import Confidentialite from "./pages/Confidentialite";
 import { metaFor } from "./lib/seo";
+import BandeauCookies from "./components/BandeauCookies";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +57,7 @@ const RouteMeta = () => {
 export const AppRoutes = () => (
   <>
     <RouteMeta />
+    <BandeauCookies />
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/about" element={<About />} />
@@ -65,6 +68,7 @@ export const AppRoutes = () => (
       <Route path="/contact" element={<Contact />} />
       <Route path="/volunteer" element={<Volunteer />} />
       <Route path="/donate" element={<Donate />} />
+      <Route path="/soutenir-arf" element={<SoutenirArf />} />
       <Route path="/admin" element={<AdminLogin />} />
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
       <Route path="/mentions-legales" element={<MentionsLegales />} />

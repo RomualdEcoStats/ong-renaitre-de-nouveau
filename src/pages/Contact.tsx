@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { conversion } from "@/lib/suivi";
 import { Mail, Phone, MapPin, Send, Clock, Users, Globe2, HelpCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -112,6 +113,7 @@ const Contact = () => {
       const response = await fetch("/contact.php", { method: "POST", body });
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.erreur);
+      conversion("contact");
 
       toast({
         title: "Message envoyé !",

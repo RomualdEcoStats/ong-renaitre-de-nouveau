@@ -44,6 +44,11 @@ export const PAGES: Record<string, { title: string; description: string }> = {
     description:
       "Soutenez les orphelins, les veuves et les jeunes que nous accompagnons. Paiement 100 % sécurisé par HelloAsso.",
   },
+  "/soutenir-arf": {
+    title: "Soutenir le projet ARF au Bénin – Cagnotte – ONG Renaître de Nouveau",
+    description:
+      "Aidez 50 veuves, 50 orphelins et 30 jeunes de Parakou et Kandi (Bénin) à bâtir une autonomie durable : activité, école, formation. Cagnotte sécurisée HelloAsso.",
+  },
   "/mentions-legales": {
     title: "Mentions légales – ONG Renaître de Nouveau",
     description: "Informations légales sur l'association et l'éditeur du site.",

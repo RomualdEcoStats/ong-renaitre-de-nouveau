@@ -48,6 +48,7 @@ const Header = () => {
       name: "Actions & Projets",
       path: "/actions",
       children: [
+        { name: "Soutenir le projet ARF", path: "/soutenir-arf" },
         { name: "Éducation", path: "/actions#education" },
         { name: "Formation & Insertion", path: "/actions#formation" },
         { name: "Santé", path: "/actions#sante" },

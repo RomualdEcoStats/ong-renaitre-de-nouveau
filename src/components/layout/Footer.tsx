@@ -236,6 +236,13 @@ const Footer = () => {
               >
                 Confidentialité
               </Link>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("rn-gerer-cookies"))}
+                className="hover:text-white transition-colors"
+              >
+                Gérer les cookies
+              </button>
             </div>
           </div>
           <p className="text-center text-sm text-white/90 mt-4">

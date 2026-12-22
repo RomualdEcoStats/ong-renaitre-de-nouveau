@@ -39,8 +39,9 @@ const BoutiqueSection = () => {
           <h2 className="mb-6">Renalya Collection</h2>
           <p className="text-muted-foreground text-lg">
             L'ONG a créé Renalya Collection en 2026 pour financer elle-même une
-            partie de ses actions. Tous les bénéfices de la boutique lui
-            reviennent.
+            partie de ses actions. 100 % des bénéfices de la boutique reviennent
+            à l'ONG et financent ses programmes pour les orphelins, les veuves et
+            les jeunes.
           </p>
         </div>
 

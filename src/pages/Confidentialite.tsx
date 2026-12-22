@@ -42,7 +42,7 @@ const Confidentialite = () => {
                 href="https://info.helloasso.com/politique-de-confidentialite"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cobalt hover:underline"
+                className="text-cobalt underline"
               >
                 politique de confidentialité de HelloAsso
               </a>
@@ -94,10 +94,22 @@ const Confidentialite = () => {
             protéger vos données contre tout accès non autorisé, perte ou divulgation.
           </p>
 
-          <h2>Cookies</h2>
+          <h2 id="cookies" className="scroll-mt-28">Cookies</h2>
           <p>
-            Le site peut utiliser des cookies techniques strictement nécessaires à son bon
-            fonctionnement. Aucun cookie de suivi publicitaire n'est utilisé par l'association.
+            Le site enregistre dans votre navigateur votre choix sur les cookies, pour ne pas vous
+            le redemander à chaque visite.
+          </p>
+          <p>
+            L'association diffuse des annonces sur Google grâce au programme Google Ad Grants pour
+            les associations. Si vous cliquez sur « Accepter » dans le bandeau, la balise Google Ads
+            dépose un cookie qui permet de savoir si une annonce a amené un clic vers une page de
+            don ou l'envoi du formulaire de contact. Ce cookie n'est utilisé ni pour vous proposer
+            des annonces personnalisées, ni pour transmettre votre adresse e-mail ou d'autres
+            données que vous saisissez. Il est conservé 13 mois au plus.
+          </p>
+          <p>
+            Si vous refusez, aucun cookie de mesure n'est déposé. Vous pouvez changer d'avis à tout
+            moment avec le lien « Gérer les cookies » en bas de chaque page.
           </p>
 
           <h2>Modifications</h2>
@@ -110,7 +122,7 @@ const Confidentialite = () => {
           <p>
             Pour toute question relative à cette politique de confidentialité, contactez-nous à
             contact@renaitredenouveau.org ou via notre{' '}
-            <a href="/contact" className="text-cobalt hover:underline">
+            <a href="/contact" className="text-cobalt underline">
               page de contact
             </a>
             .

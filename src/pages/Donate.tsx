@@ -103,6 +103,30 @@ const Donate = () => {
         </div>
       </section>
 
+      {/* Cagnotte du projet ARF */}
+      <section className="py-10 bg-background">
+        <div className="container-custom">
+          <Link
+            to="/soutenir-arf"
+            className="block bg-white rounded-3xl shadow-soft p-6 md:p-8 border-2 border-cobalt/20 hover:border-cobalt transition-colors"
+          >
+            <div className="flex flex-col md:flex-row md:items-center gap-4 justify-between">
+              <div>
+                <span className="badge-primary mb-3">Cagnotte en cours</span>
+                <h2 className="text-2xl md:text-3xl mb-2">Soutenir le projet ARF au Bénin</h2>
+                <p className="text-muted-foreground">
+                  50 veuves, 50 orphelins et 30 jeunes de Parakou et Kandi vers l'autonomie.
+                  Objectif : 20 000 €.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 font-bold text-cobalt whitespace-nowrap">
+                Découvrir le projet <ArrowRight className="w-5 h-5" />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* Impact Section */}
       <section ref={impactRef} className="section-padding bg-warm-white">
         <div className="container-custom">
